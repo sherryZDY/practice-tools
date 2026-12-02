@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 56% 93%;        /* #F7EDE2 奶油纸 */
+    --foreground: 268 32% 36%;       /* #563E79 深紫 */
+    --card: 36 100% 97%;             /* #FFFBF2 暖白 */
+    --card-foreground: 268 32% 36%;
+    --popover: 36 100% 97%;
+    --popover-foreground: 268 32% 36%;
+    --primary: 268 32% 36%;
+    --primary-foreground: 36 100% 97%;
+    --secondary: 8 82% 88%;          /* 珊瑚粉 */
+    --secondary-foreground: 268 32% 36%;
+    --muted: 30 30% 88%;
+    --muted-foreground: 268 18% 50%;
+    --accent: 42 96% 62%;            /* 星星黄 */
+    --accent-foreground: 268 32% 36%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 36 100% 97%;
+    --border: 268 32% 36%;
+    --input: 268 32% 36%;
+    --ring: 42 96% 62%;
+    --radius: 1.25rem;
+
+    /* 四个工具的专属色 */
+    --tool-tuner: 42 92% 55%;        /* 黄橙 */
+    --tool-tuner-deep: 33 86% 51%;
+    --tool-finger: 151 32% 57%;      /* 绿青 */
+    --tool-finger-deep: 180 39% 44%;
+    --tool-metro: 344 62% 81%;       /* 粉橙 */
+    --tool-metro-deep: 17 76% 62%;
+    --tool-practice: 207 44% 53%;    /* 蓝紫 */
+    --tool-practice-deep: 266 30% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+      'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    /* 纸张噪点纹理 */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+  .font-display {
+    font-family: 'ZCOOL KuaiLe', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  }
+}
+
+@layer components {
+  /* 贴纸卡片：双层描边 + 微倾斜 + 软阴影 */
+  .sticker {
+    @apply bg-card rounded-3xl;
+    border: 2px solid hsl(var(--foreground));
+    box-shadow:
+      0 0 0 4px hsl(var(--card)),
+      0 0 0 6px hsl(var(--foreground) / 0.9),
+      0 10px 20px -8px hsl(var(--foreground) / 0.25);
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  }
+  .sticker-hover:hover {
+    transform: translateY(-3px) rotate(0deg) !important;
+    box-shadow:
+      0 0 0 4px hsl(var(--card)),
+      0 0 0 6px hsl(var(--foreground) / 0.9),
+      0 16px 28px -10px hsl(var(--foreground) / 0.3);
+  }
+  .tilt-l { transform: rotate(-1.2deg); }
+  .tilt-r { transform: rotate(1.2deg); }
+
+  .pill-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-display text-lg
+      min-h-[48px] px-6 select-none cursor-pointer;
+    border: 2px solid hsl(var(--foreground));
+    transition: transform 0.15s ease-out, filter 0.15s ease-out;
+  }
+  .pill-btn:hover { filter: brightness(1.05); }
+  .pill-btn:active { transform: scale(0.96); }
+  .pill-btn:focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  .pill-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+/* 漂浮动画（页头徽章） */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
+  50% { transform: translateY(-8px) rotate(var(--tilt, 0deg)); }
+}
+.floaty { animation: floaty 3.2s ease-in-out infinite; }
+
+/* 节拍器摆锤 */
+@keyframes pendulum-l {
+  0%, 100% { transform: rotate(26deg); }
+  50% { transform: rotate(-26deg); }
+}
+
+/* 音准达标脉冲 */
+@keyframes pop {
+  0% { transform: scale(0.9); }
+  60% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+.pop { animation: pop 0.35s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .floaty, .pop { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}

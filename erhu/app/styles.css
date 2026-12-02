@@ -1,0 +1,227 @@
+/* 二胡小助手 — warm paper, children's-book craft */
+:root{
+  /* primitive */
+  --p-cream:#F7EDE2;
+  --p-coral:#F5CAC3;
+  --p-sage:#84A59D;
+  --p-salmon:#F28482;
+  --p-yellow:#FFCE80;
+  --p-ink:#563E79;
+  --p-dark:#262324;
+  /* semantic */
+  --bg:var(--p-cream);
+  --surface:#FFFDF8;
+  --surface-2:#FBF3E7;
+  --text:var(--p-ink);
+  --text-2:#8A7599;
+  --accent:var(--p-salmon);
+  --accent-deep:#E06A66;
+  --success:var(--p-sage);
+  --line:rgba(86,62,121,.14);
+  --radius-lg:28px;
+  --radius-md:16px;
+  --radius-pill:999px;
+  --font-display:"ZCOOL KuaiLe","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --font-body:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font:16px/1.65 var(--font-body);
+  color:var(--text);
+  background-color:var(--bg);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+}
+button{cursor:pointer;font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--p-yellow);outline-offset:3px;border-radius:8px}
+h1,h2{font-family:var(--font-display);font-weight:400;line-height:1.25}
+
+/* ---------- header ---------- */
+.site-header{
+  max-width:760px;margin:0 auto;padding:32px 20px 8px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-icon{flex:none;filter:drop-shadow(0 2px 0 rgba(86,62,121,.18))}
+.brand h1{font-size:clamp(28px,6vw,40px);letter-spacing:.04em}
+.brand-sub{font-size:14px;color:var(--text-2);letter-spacing:.12em;margin-top:2px}
+.sticker{flex:none;width:104px;height:104px}
+.sticker-spin{transform-origin:60px 60px;animation:spin 22s linear infinite}
+.sticker-text{font-size:12.5px;letter-spacing:2px;fill:var(--p-ink);font-family:var(--font-display)}
+.sticker-center{font-size:20px;fill:var(--p-salmon);font-family:var(--font-display)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- tabs ---------- */
+.tabs{
+  max-width:760px;margin:14px auto 0;padding:0 20px;
+  display:flex;gap:10px;
+}
+.tab{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:52px;padding:12px 8px;
+  font-size:17px;font-family:var(--font-display);letter-spacing:.06em;
+  background:var(--surface);border:2px solid var(--line);border-radius:var(--radius-pill);
+  transition:transform .18s ease-out,background-color .18s ease-out,color .18s ease-out,border-color .18s ease-out;
+}
+.tab:hover{transform:translateY(-2px);border-color:rgba(86,62,121,.3)}
+.tab:active{transform:translateY(0) scale(.98)}
+.tab.is-active{background:var(--accent);border-color:var(--accent);color:#FFFDF8;box-shadow:0 4px 0 var(--accent-deep)}
+
+/* ---------- layout ---------- */
+main{max-width:760px;margin:0 auto;padding:18px 20px 40px}
+.panel{display:none}
+.panel.is-active{display:block;animation:panelIn .28s ease-out}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.card{
+  background:var(--surface);
+  border:2px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:clamp(20px,4vw,36px);
+  box-shadow:0 2px 0 rgba(86,62,121,.08);
+}
+.card-title{font-size:clamp(24px,4.6vw,32px);letter-spacing:.05em}
+.card-hint{margin-top:6px;color:var(--text-2);font-size:15px}
+.card-hint strong{color:var(--text)}
+.tip{
+  margin-top:18px;padding:12px 16px;
+  background:var(--surface-2);border-radius:var(--radius-md);
+  font-size:14px;color:var(--text-2);line-height:1.7;
+}
+
+/* ---------- buttons ---------- */
+.btn-row{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:52px;padding:12px 26px;
+  font-size:17px;font-family:var(--font-display);letter-spacing:.08em;
+  border-radius:var(--radius-pill);border:2px solid transparent;
+  transition:transform .16s ease-out,box-shadow .16s ease-out,background-color .16s ease-out;
+}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--accent);color:#FFFDF8;box-shadow:0 4px 0 var(--accent-deep)}
+.btn-primary:hover{background:var(--accent-deep)}
+.btn-primary:active{box-shadow:0 1px 0 var(--accent-deep)}
+.btn-primary.is-on{background:var(--success);box-shadow:0 4px 0 #6d9189}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:rgba(86,62,121,.35);background:var(--surface-2)}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+
+/* ---------- tuner ---------- */
+.string-select{display:flex;gap:12px;margin-top:20px}
+.string-btn{
+  flex:1;min-height:64px;padding:12px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:var(--surface-2);border:2px solid var(--line);border-radius:var(--radius-md);
+  transition:border-color .16s ease-out,background-color .16s ease-out,transform .16s ease-out;
+}
+.string-btn:hover{transform:translateY(-2px)}
+.string-btn.is-active{background:var(--p-coral);border-color:var(--accent)}
+.string-label{font-size:19px;font-family:var(--font-display);letter-spacing:.06em}
+.string-freq{font-size:13px;color:var(--text-2)}
+.gauge-wrap{margin-top:24px;text-align:center}
+#gauge{width:min(320px,100%);height:auto;display:block;margin:0 auto}
+#needle{transition:transform .12s linear}
+.tuner-readout{display:flex;align-items:baseline;justify-content:center;gap:14px;margin-top:-28px}
+.readout-note{font-size:44px;font-family:var(--font-display);min-width:64px}
+.readout-freq{font-size:17px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.tuner-status{
+  margin-top:16px;text-align:center;font-size:18px;font-family:var(--font-display);
+  letter-spacing:.04em;min-height:30px;
+}
+.tuner-status.is-flat{color:#C28A2C}
+.tuner-status.is-sharp{color:#C0554F}
+.tuner-status.is-good{color:#3F7A70}
+
+/* ---------- metronome ---------- */
+.bpm-row{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px}
+.bpm-step{
+  width:56px;height:56px;flex:none;border-radius:50%;
+  font-size:28px;line-height:1;font-family:var(--font-display);
+  background:var(--surface-2);border:2px solid var(--line);
+  transition:transform .14s ease-out,background-color .14s ease-out;
+}
+.bpm-step:hover{background:var(--p-coral)}
+.bpm-step:active{transform:scale(.92)}
+.bpm-display{text-align:center;min-width:132px}
+.bpm-num{font-size:58px;font-family:var(--font-display);line-height:1;font-variant-numeric:tabular-nums}
+.bpm-unit{display:block;font-size:13px;color:var(--text-2);letter-spacing:.2em;margin-top:4px}
+.bpm-slider{
+  width:100%;margin-top:18px;accent-color:var(--accent);
+  height:32px;cursor:pointer;
+}
+.sig-select{display:flex;gap:10px;margin-top:18px;justify-content:center;flex-wrap:wrap}
+.sig-btn{
+  min-width:64px;min-height:48px;padding:8px 14px;
+  font-size:17px;font-family:var(--font-display);
+  background:var(--surface-2);border:2px solid var(--line);border-radius:var(--radius-md);
+  transition:background-color .16s ease-out,border-color .16s ease-out,transform .16s ease-out;
+}
+.sig-btn:hover{transform:translateY(-2px)}
+.sig-btn.is-active{background:var(--p-coral);border-color:var(--accent)}
+.pendulum{
+  position:relative;height:180px;margin-top:24px;
+  display:flex;justify-content:center;align-items:flex-end;
+}
+.pendulum-base{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:150px;height:14px;border-radius:var(--radius-pill);
+  background:var(--p-ink);opacity:.9;
+}
+.pendulum-rod{
+  position:absolute;bottom:7px;left:50%;
+  width:6px;height:150px;margin-left:-3px;
+  background:var(--p-salmon);border-radius:3px;
+  transform-origin:50% 100%;
+  transform:rotate(0deg);
+}
+.pendulum-bob{
+  position:absolute;top:22px;left:50%;transform:translateX(-50%);
+  width:26px;height:26px;border-radius:50%;
+  background:var(--p-yellow);border:3px solid var(--p-ink);
+}
+.beat-dots{display:flex;justify-content:center;gap:14px;margin-top:20px;min-height:22px}
+.beat-dot{
+  width:18px;height:18px;border-radius:50%;
+  background:var(--surface-2);border:2px solid var(--line);
+  transition:transform .1s ease-out,background-color .1s ease-out;
+}
+.beat-dot.is-hit{background:var(--p-coral);transform:scale(1.35)}
+.beat-dot.is-hit.is-accent{background:var(--accent);border-color:var(--accent-deep)}
+
+/* ---------- fingering ---------- */
+.key-select{display:flex;gap:12px;margin-top:20px}
+.key-btn{
+  flex:1;min-height:52px;padding:10px;
+  font-size:17px;font-family:var(--font-display);letter-spacing:.04em;
+  background:var(--surface-2);border:2px solid var(--line);border-radius:var(--radius-md);
+  transition:background-color .16s ease-out,border-color .16s ease-out,transform .16s ease-out;
+}
+.key-btn:hover{transform:translateY(-2px)}
+.key-btn.is-active{background:var(--p-coral);border-color:var(--accent)}
+.neck-scroll{margin-top:20px;display:flex;justify-content:center}
+#neck{width:min(360px,100%);height:auto}
+.neck-note{cursor:pointer}
+.neck-note circle{transition:transform .14s ease-out,fill .14s ease-out;transform-box:fill-box;transform-origin:center}
+.neck-note:hover circle,.neck-note:focus-visible circle{transform:scale(1.15)}
+.neck-note.is-playing circle{fill:var(--accent)}
+
+/* ---------- footer ---------- */
+.site-footer{
+  max-width:760px;margin:0 auto;padding:0 20px 40px;
+  text-align:center;font-size:14px;color:var(--text-2);letter-spacing:.1em;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:560px){
+  .site-header{padding-top:24px}
+  .sticker{width:84px;height:84px}
+  .tab{font-size:15px}
+  .string-select{flex-direction:row}
+  .bpm-num{font-size:48px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .pendulum-rod{transition:none!important}
+}
