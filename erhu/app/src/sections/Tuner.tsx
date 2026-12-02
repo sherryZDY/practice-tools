@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Mic, MicOff, Volume2, Target } from 'lucide-react'
 import { autoCorrelate, centsToTarget } from '@/lib/pitch'
-import { INNER_OPEN_FREQ, OUTER_OPEN_FREQ, playErhuTone } from '@/lib/erhu'
+import { INNER_OPEN_FREQ, OUTER_OPEN_FREQ, BASE_A4, PITCH_RATIO, playErhuTone } from '@/lib/erhu'
 
 type Mode = 'tune' | 'practice'
 
@@ -12,20 +12,23 @@ interface Target {
 }
 
 const TUNE_TARGETS: Target[] = [
-  { label: '内弦 D', sub: 'do · 293.66 Hz', freq: INNER_OPEN_FREQ },
-  { label: '外弦 A', sub: 'sol · 440 Hz', freq: OUTER_OPEN_FREQ },
+  { label: '内弦 D', sub: `do · ${INNER_OPEN_FREQ.toFixed(2)} Hz`, freq: INNER_OPEN_FREQ },
+  { label: '外弦 A', sub: `sol · ${OUTER_OPEN_FREQ.toFixed(2)} Hz`, freq: OUTER_OPEN_FREQ },
 ]
 
+// 以 440 为基准的音名频率 × 当前标准音比例
+const f = (base440: number) => base440 * PITCH_RATIO
+
 const PRACTICE_TARGETS: Target[] = [
-  { label: 'D4', sub: '内弦空弦', freq: 293.66 },
-  { label: 'E4', sub: '内弦一指', freq: 329.63 },
-  { label: 'F♯4', sub: '内弦二指', freq: 369.99 },
-  { label: 'G4', sub: '内弦三指', freq: 392.0 },
-  { label: 'A4', sub: '内弦四指 / 外弦空弦', freq: 440.0 },
-  { label: 'B4', sub: '外弦一指', freq: 493.88 },
-  { label: 'C♯5', sub: '外弦二指', freq: 554.37 },
-  { label: 'D5', sub: '外弦三指', freq: 587.33 },
-  { label: 'E5', sub: '外弦四指', freq: 659.26 },
+  { label: 'D4', sub: '内弦空弦', freq: f(293.66) },
+  { label: 'E4', sub: '内弦一指', freq: f(329.63) },
+  { label: 'F♯4', sub: '内弦二指', freq: f(369.99) },
+  { label: 'G4', sub: '内弦三指', freq: f(392.0) },
+  { label: 'A4', sub: '内弦四指 / 外弦空弦', freq: f(440.0) },
+  { label: 'B4', sub: '外弦一指', freq: f(493.88) },
+  { label: 'C♯5', sub: '外弦二指', freq: f(554.37) },
+  { label: 'D5', sub: '外弦三指', freq: f(587.33) },
+  { label: 'E5', sub: '外弦四指', freq: f(659.26) },
 ]
 
 export default function Tuner() {
@@ -243,9 +246,10 @@ export default function Tuner() {
       </div>
 
       <p className="text-center text-sm text-muted-foreground max-w-md mx-auto">
+        当前标准音：A4 = {BASE_A4} Hz。
         {mode === 'tune'
-          ? '小提示：调弦时拉平稳的长弓，指针在绿色中间区保持几秒就调好拉。'
-          : '小提示：听到示范音后，在心里哼一下再拉，音分在 ±10 以内并保持 3 秒就算成功！'}
+          ? '调弦时拉平稳的长弓，指针在绿色中间区保持几秒就调好拉。'
+          : '听到示范音后，在心里哼一下再拉，音分在 ±10 以内并保持 3 秒就算成功！'}
       </p>
     </div>
   )

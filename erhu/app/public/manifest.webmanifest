@@ -2,14 +2,14 @@
   "name": "二胡小助手",
   "short_name": "二胡小助手",
   "description": "小朋友的二胡练功房：调音、指法、节拍器、练琴打卡",
-  "start_url": "./",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#F7EDE2",
   "theme_color": "#F7EDE2",
   "lang": "zh-CN",
   "icons": [
-    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./icons/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "maskable" }
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "maskable" }
   ]
 }

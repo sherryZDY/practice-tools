@@ -1,8 +1,11 @@
 // 二胡乐理数据 + WebAudio 音色合成
 
-// 标准定弦：内弦 D4，外弦 A4
-export const INNER_OPEN_FREQ = 293.66 // D4
-export const OUTER_OPEN_FREQ = 440.0  // A4
+// 标准音：老师要求 A4 = 442 Hz（民乐教学常用；要改回国际通用的 440，改下面这一个数即可）
+export const BASE_A4 = 442
+// 所有频率都由标准音推导，比例保持不变
+export const PITCH_RATIO = BASE_A4 / 440
+export const INNER_OPEN_FREQ = 293.66 * PITCH_RATIO // D4
+export const OUTER_OPEN_FREQ = BASE_A4              // A4
 
 export interface KeyDef {
   id: string
