@@ -33,7 +33,7 @@ jobs:
       - name: Build 合唱小助手
         working-directory: hechang/app
         run: |
-          npm ci
+          npm install
           npx vite build --base="/${{ github.event.repository.name }}/hechang/"
 
       - name: Build 二胡练习工具
