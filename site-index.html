@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7ede2" />
+  <title>练习工具</title>
+  <style>
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f7ede2;color:#33272f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    main{width:min(920px,92vw);padding:28px}
+    h1{margin:0 0 8px;font-size:clamp(28px,5vw,44px)}
+    p{margin:0 0 22px;color:#6b5b64}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    a{display:block;padding:22px;border-radius:22px;background:#fffaf3;border:3px solid #563e79;color:#33272f;text-decoration:none;box-shadow:0 10px 0 rgba(86,62,121,.16)}
+    a:hover{transform:translateY(-2px)}
+    b{display:block;font-size:22px;margin-bottom:8px}
+    span{color:#6b5b64;line-height:1.55}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>练习工具</h1>
+    <p>两个工具都在这里，点卡片进入。</p>
+    <section class="grid">
+      <a href="./hechang/"><b>合唱小助手</b><span>练音准、拍节奏、练声热身、唱歌打卡。</span></a>
+      <a href="./erhu/"><b>二胡小助手</b><span>调音、指法把位图、节拍器、练琴打卡。</span></a>
+    </section>
+  </main>
+</body>
+</html>
