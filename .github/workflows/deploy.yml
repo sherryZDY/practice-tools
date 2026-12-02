@@ -39,7 +39,7 @@ jobs:
       - name: Build 二胡练习工具
         working-directory: erhu/app
         run: |
-          npm ci
+          npm install
           npx vite build --base="/${{ github.event.repository.name }}/erhu/"
 
       - name: Prepare Pages site
