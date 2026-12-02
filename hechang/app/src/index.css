@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=ZCOOL+KuaiLe&display=swap');
+
+/* 内嵌音乐符号字体（仅含 𝄞 ♯ ♭ 三个字形，约 3KB，离线可用） */
+@font-face {
+  font-family: 'ClefFont';
+  src: url(data:font/woff2;base64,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) format('woff2');
+  font-display: block;
+}
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 52% 93%;
+    --foreground: 268 32% 37%;
+    --card: 0 0% 100%;
+    --card-foreground: 268 32% 37%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 268 32% 37%;
+    --primary: 268 32% 37%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 17 77% 86%;
+    --secondary-foreground: 268 32% 37%;
+    --muted: 30 30% 88%;
+    --muted-foreground: 268 15% 50%;
+    --accent: 17 77% 86%;
+    --accent-foreground: 268 32% 37%;
+    --destructive: 4 74% 62%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 268 32% 37%;
+    --input: 268 32% 37%;
+    --ring: 268 32% 37%;
+    --radius: 1.25rem;
+
+    /* 主题色板（绘本贴纸） */
+    --paper: #f7ede2;
+    --ink: #563e79;
+    --salmon: #f28482;
+    --coral: #f5cac3;
+    --sage: #84a59d;
+    --sunny: #ffce80;
+    --lilac: #d8c9ea;
+    --sky: #a9c6de;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: var(--paper);
+    /* 纸感噪点纹理 */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    background-size: 128px 128px;
+    color: var(--ink);
+    font-family: 'ZCOOL KuaiLe', 'ClefFont', 'Manrope', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100dvh;
+    /* 禁止合成假粗体/假斜体，避免同段文字粗细不一 */
+    font-synthesis: none;
+  }
+  .font-display {
+    font-family: 'ZCOOL KuaiLe', 'ClefFont', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+}
+
+@layer components {
+  /* 贴纸卡片：白底 + 粗描边 + 硬投影 */
+  .sticker {
+    background: #fffdf9;
+    border: 2.5px solid var(--ink);
+    border-radius: 24px;
+    box-shadow: 5px 6px 0 rgba(86, 62, 121, 0.9);
+  }
+  .sticker-sm {
+    background: #fffdf9;
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: 3px 4px 0 rgba(86, 62, 121, 0.9);
+  }
+  /*  chunky 按钮：按压下沉 */
+  .btn-chunky {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 2.5px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 3px 4px 0 rgba(86, 62, 121, 0.9);
+    font-family: 'ZCOOL KuaiLe', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-size: 1.05rem;
+    color: var(--ink);
+    background: #fffdf9;
+    padding: 0.55rem 1.35rem;
+    min-height: 48px;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 120ms ease-out, box-shadow 120ms ease-out, background-color 120ms ease-out;
+  }
+  .btn-chunky:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 5px 0 rgba(86, 62, 121, 0.9);
+  }
+  .btn-chunky:active {
+    transform: translate(2px, 3px);
+    box-shadow: 1px 1px 0 rgba(86, 62, 121, 0.9);
+  }
+  .btn-chunky:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .btn-chunky.is-primary {
+    background: var(--sunny);
+  }
+  /* 标签药丸 */
+  .pill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: 0.15rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: var(--coral);
+    color: var(--ink);
+  }
+}
+
+/* 飘浮装饰动画 */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+  50% { transform: translateY(-9px) rotate(var(--rot, 0deg)); }
+}
+.animate-floaty {
+  animation: floaty 3.4s ease-in-out infinite;
+}
+
+/* 星星爆出 */
+@keyframes star-pop {
+  0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+  60% { transform: scale(1.25) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.animate-star-pop {
+  animation: star-pop 480ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* 气球呼吸 */
+@keyframes breathe {
+  0% { transform: scale(0.55); }
+  45% { transform: scale(1); }
+  55% { transform: scale(1); }
+  100% { transform: scale(0.55); }
+}
+
+/* 音准指针摆动 */
+.needle-motion {
+  transition: transform 140ms ease-out;
+}
+
+/* 音符小火车上移 */
+@keyframes train-bob {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-floaty, .animate-star-pop {
+    animation: none;
+  }
+  .needle-motion {
+    transition: none;
+  }
+}
