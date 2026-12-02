@@ -33,13 +33,13 @@ jobs:
       - name: Build 合唱小助手
         working-directory: hechang/app
         run: |
-          npm install
+          npm install --legacy-peer-deps
           npx vite build --base="/${{ github.event.repository.name }}/hechang/"
 
       - name: Build 二胡练习工具
         working-directory: erhu/app
         run: |
-          npm install
+          npm install --legacy-peer-deps
           npx vite build --base="/${{ github.event.repository.name }}/erhu/"
 
       - name: Prepare Pages site
