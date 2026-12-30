@@ -80,10 +80,10 @@ export default function Fingering() {
   const outerX = 224
   const stringBottom = yOf(viewRatio * 0.96)
 
-  // 半音关系提示（相邻手指并拢），放在两条弦中间
+  // 半音关系提示（相邻手指并拢），放在两条弦中间；四指伸展是同一根手指，不标
   const halfMarks = (list: FingerNote[], x: number) =>
     list.map((n, i) =>
-      n.halfStepAbove ? (
+      n.halfStepAbove && !n.extension ? (
         <text key={`h${i}`} x={x + (x === innerX ? 30 : -30)} y={yOf(n.ratio) - 8} fontSize="12" fill="hsl(var(--tool-metro-deep))" textAnchor="middle">
           并拢
         </text>
@@ -171,9 +171,10 @@ export default function Fingering() {
                       cx={x}
                       cy={cy}
                       r={active ? 17 : 13}
-                      fill={active ? 'hsl(var(--tool-finger-deep))' : n.finger === 0 ? '#fff' : 'hsl(var(--tool-finger))'}
+                      fill={active ? 'hsl(var(--tool-finger-deep))' : n.finger === 0 ? '#fff' : n.extension ? 'hsl(var(--tool-finger) / 0.45)' : 'hsl(var(--tool-finger))'}
                       stroke="hsl(var(--foreground))"
                       strokeWidth="2"
+                      strokeDasharray={n.extension && !active ? '4 3' : undefined}
                       className="pointer-events-none"
                       style={{ transition: 'all 0.15s' }}
                     />
@@ -189,7 +190,7 @@ export default function Fingering() {
                       fill="hsl(var(--muted-foreground))"
                       className="pointer-events-none"
                     >
-                      {n.fingerName}
+                      {n.extension ? '四指伸展' : n.fingerName}
                     </text>
                   </g>
                 )
@@ -216,13 +217,14 @@ export default function Fingering() {
                       </span>
                     )}
                   </span>
-                  <span className="font-display text-2xl">{selected.fingerName}</span>
+                  <span className="font-display text-2xl">{selected.extension ? '四指伸展' : selected.fingerName}</span>
                   <span className="text-muted-foreground">{sel?.string === 'inner' ? '内弦' : '外弦'} · {posDef.alias}</span>
                 </div>
                 <p className="mt-2 text-sm text-muted-foreground">
                   频率 {selected.freq.toFixed(1)} Hz
                   {selected.halfStepAbove && ' · 注意：这个音和上一个音是半音，手指要靠拢按'}
                   {selected.finger === 0 && ' · 空弦，手指不用按，直接拉响琴弦'}
+                  {selected.extension && ' · 四指保持手型不动，向下伸展按这个音'}
                 </p>
                 <button onClick={() => playErhuTone(selected.freq, 1.2)} className="pill-btn bg-card mt-4 text-base min-h-[44px]">
                   <Play className="w-4 h-4" aria-hidden /> 再听一遍
@@ -230,7 +232,7 @@ export default function Fingering() {
               </>
             ) : (
               <p className="text-muted-foreground">
-                点一点琴弦上的圆点，就能听到这个音的声音，还会告诉你要用哪根手指按。绿色是把位音，白色是空弦。切换「上把 / 中把 / 下把」可以练换把。
+                点一点琴弦上的圆点，就能听到这个音的声音，还会告诉你要用哪根手指按。绿色是把位音，白色是空弦，虚线圈是四指伸展音。切换「上把 / 中把 / 下把」可以练换把。
               </p>
             )}
           </div>
@@ -249,6 +251,7 @@ export default function Fingering() {
             <p className="font-display text-foreground text-base">给小朋友的话</p>
             <p>· 手腕放松，手指像小锤子一样竖起来按弦。</p>
             <p>· 标了「并拢」的地方，两根手指要挨在一起，不能分开。</p>
+            <p>· 中把、下把是四个手指按五个音：虚线圈的音用四指向下伸展来按。</p>
             <p>· 先把上把拉熟，再学换把：换把时整只手一起滑，不要只伸手。</p>
             <p>· 刚开始只练 D 调就好，拉熟了再换别的调。</p>
           </div>

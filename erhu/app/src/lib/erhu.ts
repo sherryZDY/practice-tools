@@ -26,7 +26,8 @@ export const KEYS: KeyDef[] = [
 const SCALE_SEMIS = [0, 2, 4, 5, 7, 9, 11] // do re mi fa sol la si
 const FINGER_NAMES = ['空弦', '一指', '二指', '三指', '四指']
 
-// 把位定义：上把（一指在二度位）、中把（一指在五度位）、下把（一指在八度位）
+// 把位定义：传统把位——上把（空弦起）、中把（一指在纯四度音位）、下把（一指在八度音位）
+// 中把/下把都是「四个手指完成五个音」：四指向下伸展多够一个音
 export type PositionId = 1 | 2 | 3
 export interface PositionDef {
   id: PositionId
@@ -38,6 +39,9 @@ export const POSITIONS: PositionDef[] = [
   { id: 2, name: '第二把位', alias: '中把' },
   { id: 3, name: '第三把位', alias: '下把' },
 ]
+// 中把/下把的手型框架（相对空弦向上的音级步数）：纯四度 = 3 步，八度 = 7 步
+// 对本表五个调（内外空弦音级 1/2/3/5/6/7，无 4），这两个框架都正好落在调内音级上
+const POSITION_FRAME_STEPS: Record<2 | 3, number> = { 2: 3, 3: 7 }
 
 export interface FingerNote {
   degree: number   // 1-7
@@ -48,6 +52,7 @@ export interface FingerNote {
   freq: number
   ratio: number    // 按弦位置占弦长比例 (0 = 千斤处)
   halfStepAbove: boolean // 与上一个音是半音关系（手指要并拢）
+  extension?: boolean    // 四指向下伸展够到的音
 }
 
 function scaleIndexToSemis(idx: number): number {
@@ -63,7 +68,7 @@ export function positionNotes(key: KeyDef, string: 'inner' | 'outer', pos: Posit
   const openIdx = openDegree - 1
   const openSemis = scaleIndexToSemis(openIdx)
 
-  const make = (idx: number, finger: number, prevSemis: number | null): FingerNote => {
+  const make = (idx: number, finger: number, prevSemis: number | null, extension = false): FingerNote => {
     const semis = scaleIndexToSemis(idx) - openSemis
     return {
       degree: (idx % 7) + 1,
@@ -74,6 +79,7 @@ export function positionNotes(key: KeyDef, string: 'inner' | 'outer', pos: Posit
       freq: openFreq * Math.pow(2, semis / 12),
       ratio: 1 - Math.pow(2, -semis / 12),
       halfStepAbove: prevSemis !== null && semis - prevSemis === 1,
+      extension,
     }
   }
 
@@ -92,13 +98,15 @@ export function positionNotes(key: KeyDef, string: 'inner' | 'outer', pos: Posit
     return notes
   }
 
-  // 中把：一指在空弦上方五度（音阶往上数 4 级）；下把：一指在八度（往上数 7 级）
-  const startIdx = openIdx + (pos === 2 ? 4 : 7)
+  // 中把（一指在纯四度音位）/ 下把（一指在八度音位）：四指 + 四指伸展音
+  const startIdx = openIdx + POSITION_FRAME_STEPS[pos]
   const notes: FingerNote[] = []
   for (let f = 1; f <= 4; f++) {
     const idx = startIdx + (f - 1)
     notes.push(make(idx, f, notes.length ? notes[notes.length - 1].semisFromOpen : null))
   }
+  // 四指向下伸展，再多够一个音级
+  notes.push(make(startIdx + 4, 4, notes[notes.length - 1].semisFromOpen, true))
   return notes
 }
 
