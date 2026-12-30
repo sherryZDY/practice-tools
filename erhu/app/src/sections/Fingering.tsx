@@ -19,9 +19,9 @@ function JianpuLabel({ note, x, y, active }: { note: FingerNote; x: number; y: n
     <g>
       {note.octave > 0 &&
         Array.from({ length: Math.min(note.octave, 2) }).map((_, d) => (
-          <circle key={d} cx={x + (d - (Math.min(note.octave, 2) - 1) / 2) * 7} cy={y - 8} r="2.2" fill={fill} />
+          <circle key={d} cx={x + (d - (Math.min(note.octave, 2) - 1) / 2) * 5.5} cy={y - 9.5} r="1.6" fill={fill} />
         ))}
-      <text x={x} y={y + 6} textAnchor="middle" fontSize="19" fontWeight="700" fill={fill}>
+      <text x={x} y={y + 5} textAnchor="middle" fontSize="16" fontWeight="700" fill={fill}>
         {note.degree}
       </text>
     </g>
