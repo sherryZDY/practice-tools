@@ -26,9 +26,10 @@ export const KEYS: KeyDef[] = [
 const SCALE_SEMIS = [0, 2, 4, 5, 7, 9, 11] // do re mi fa sol la si
 const FINGER_NAMES = ['空弦', '一指', '二指', '三指', '四指']
 
-// 把位定义：传统把位——上把（空弦起）、中把（一指在纯四度音位）、下把（一指在八度音位）
-// 中把/下把都是「四个手指完成五个音」：四指向下伸展多够一个音
-export type PositionId = 1 | 2 | 3
+// 把位定义：传统五把——上把（空弦起）、中把（一指在纯四度音位）、下把（八度）、
+// 次下把（纯四度再下移）、最下把（两个八度）。手型按纯四度、纯五度交替下移。
+// 中把及以下都是「四个手指完成五个音」：四指向下伸展多够一个音
+export type PositionId = 1 | 2 | 3 | 4 | 5
 export interface PositionDef {
   id: PositionId
   name: string   // 第一把位
@@ -38,10 +39,12 @@ export const POSITIONS: PositionDef[] = [
   { id: 1, name: '第一把位', alias: '上把' },
   { id: 2, name: '第二把位', alias: '中把' },
   { id: 3, name: '第三把位', alias: '下把' },
+  { id: 4, name: '第四把位', alias: '次下把' },
+  { id: 5, name: '第五把位', alias: '最下把' },
 ]
-// 中把/下把的手型框架（相对空弦向上的音级步数）：纯四度 = 3 步，八度 = 7 步
-// 对本表五个调（内外空弦音级 1/2/3/5/6/7，无 4），这两个框架都正好落在调内音级上
-const POSITION_FRAME_STEPS: Record<2 | 3, number> = { 2: 3, 3: 7 }
+// 各把位一指的手型框架（相对空弦向上的音级步数）：纯四度=3 步、八度=7 步、交替递进
+// 对本表五个调（内外空弦音级 1/2/3/5/6/7，无 4），这些框架都正好落在调内音级上
+const POSITION_FRAME_STEPS: Record<2 | 3 | 4 | 5, number> = { 2: 3, 3: 7, 4: 10, 5: 14 }
 
 export interface FingerNote {
   degree: number   // 1-7
@@ -98,7 +101,7 @@ export function positionNotes(key: KeyDef, string: 'inner' | 'outer', pos: Posit
     return notes
   }
 
-  // 中把（一指在纯四度音位）/ 下把（一指在八度音位）：四指 + 四指伸展音
+  // 中把（一指在纯四度音位）/ 下把（一指在八度音位）/ 次下把 / 最下把：四指 + 四指伸展音
   const startIdx = openIdx + POSITION_FRAME_STEPS[pos]
   const notes: FingerNote[] = []
   for (let f = 1; f <= 4; f++) {
@@ -110,7 +113,7 @@ export function positionNotes(key: KeyDef, string: 'inner' | 'outer', pos: Posit
   return notes
 }
 
-// 整条音阶（跨三个把位，从低到高去重），用于音阶演奏
+// 整条音阶（跨全部把位，从低到高去重），用于音阶演奏
 export interface ScaleStep {
   pos: PositionId
   string: 'inner' | 'outer'
@@ -119,7 +122,7 @@ export interface ScaleStep {
 }
 export function fullScale(key: KeyDef): ScaleStep[] {
   const steps: ScaleStep[] = []
-  for (const pos of [1, 2, 3] as PositionId[]) {
+  for (const pos of [1, 2, 3, 4, 5] as PositionId[]) {
     for (const string of ['inner', 'outer'] as const) {
       positionNotes(key, string, pos).forEach((note, idx) => {
         steps.push({ pos, string, idx, note })

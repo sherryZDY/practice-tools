@@ -7,6 +7,9 @@ import {
 
 const STRING_TOP = 70
 const VIEW_LEN = 470
+// 统一真实比例：全把位共用同一把尺（覆盖到最下把伸展音），像看真实的琴杆一样
+const VIEW_RATIO = 0.85
+const yOf = (ratio: number) => STRING_TOP + (ratio / VIEW_RATIO) * VIEW_LEN
 
 interface Sel {
   string: 'inner' | 'outer'
@@ -44,11 +47,6 @@ export default function Fingering() {
 
   const selected: FingerNote | null = sel ? notes[sel.string][sel.idx] : null
 
-  // 视图比例：让当前把位最高的音也能放下
-  const maxSemis = Math.max(...notes.inner.map((n) => n.semisFromOpen), ...notes.outer.map((n) => n.semisFromOpen))
-  const viewRatio = 1 - Math.pow(2, -(maxSemis + 1.5) / 12)
-  const yOf = (ratio: number) => STRING_TOP + (ratio / viewRatio) * VIEW_LEN
-
   const stopScale = () => {
     scaleTimerRef.current.forEach((t) => window.clearTimeout(t))
     scaleTimerRef.current = []
@@ -78,7 +76,7 @@ export default function Fingering() {
 
   const innerX = 116
   const outerX = 224
-  const stringBottom = yOf(viewRatio * 0.96)
+  const stringBottom = STRING_TOP + VIEW_LEN
 
   // 半音关系提示（相邻手指并拢），放在两条弦中间；四指伸展是同一根手指，不标
   const halfMarks = (list: FingerNote[], x: number) =>
@@ -114,7 +112,7 @@ export default function Fingering() {
       </div>
 
       {/* 把位选择 */}
-      <div className="flex gap-2 justify-center" role="tablist" aria-label="选择把位">
+      <div className="flex flex-wrap gap-2 justify-center" role="tablist" aria-label="选择把位">
         {POSITIONS.map((p) => (
           <button
             key={p.id}
@@ -136,17 +134,17 @@ export default function Fingering() {
       <div className="grid gap-6 md:grid-cols-[minmax(0,340px)_1fr] md:items-start max-w-3xl mx-auto w-full">
         {/* 琴杆把位图 */}
         <div className="sticker tilt-l p-4 mx-auto w-full max-w-[340px]">
-          <svg viewBox="0 0 340 560" className="w-full" role="img" aria-label={`${key.name}${posDef.name}指法图`}>
+          <svg viewBox="0 0 340 612" className="w-full" role="img" aria-label={`${key.name}${posDef.name}指法图`}>
             {/* 琴杆 */}
-            <rect x="98" y="30" width="144" height="500" rx="10" fill="#8a5a3b" opacity="0.16" />
+            <rect x="98" y="30" width="144" height="552" rx="10" fill="#8a5a3b" opacity="0.16" />
             {/* 千斤 */}
             <rect x="88" y={STRING_TOP - 10} width="164" height="14" rx="7" fill="hsl(var(--foreground))" />
             <text x="268" y={STRING_TOP + 1} fontSize="12" fill="hsl(var(--muted-foreground))">千斤</text>
             {/* 琴弦 */}
-            <line x1={innerX} y1={STRING_TOP} x2={innerX} y2={stringBottom + 60} stroke="#9c8aa8" strokeWidth="3" />
-            <line x1={outerX} y1={STRING_TOP} x2={outerX} y2={stringBottom + 60} stroke="#9c8aa8" strokeWidth="2" />
-            <text x={innerX} y={stringBottom + 84} textAnchor="middle" fontSize="14" fill="hsl(var(--muted-foreground))">内弦</text>
-            <text x={outerX} y={stringBottom + 84} textAnchor="middle" fontSize="14" fill="hsl(var(--muted-foreground))">外弦</text>
+            <line x1={innerX} y1={STRING_TOP} x2={innerX} y2={stringBottom + 20} stroke="#9c8aa8" strokeWidth="3" />
+            <line x1={outerX} y1={STRING_TOP} x2={outerX} y2={stringBottom + 20} stroke="#9c8aa8" strokeWidth="2" />
+            <text x={innerX} y={stringBottom + 46} textAnchor="middle" fontSize="14" fill="hsl(var(--muted-foreground))">内弦</text>
+            <text x={outerX} y={stringBottom + 46} textAnchor="middle" fontSize="14" fill="hsl(var(--muted-foreground))">外弦</text>
 
             {([['inner', innerX], ['outer', outerX]] as const).map(([s, x]) =>
               notes[s].map((n, i) => {
@@ -170,7 +168,7 @@ export default function Fingering() {
                     <circle
                       cx={x}
                       cy={cy}
-                      r={active ? 17 : 13}
+                      r={active ? 17 : n.extension ? 10 : 13}
                       fill={active ? 'hsl(var(--tool-finger-deep))' : n.finger === 0 ? '#fff' : n.extension ? 'hsl(var(--tool-finger) / 0.45)' : 'hsl(var(--tool-finger))'}
                       stroke="hsl(var(--foreground))"
                       strokeWidth="2"
@@ -181,12 +179,12 @@ export default function Fingering() {
                     <g className="pointer-events-none" color={active ? '#fff' : 'hsl(var(--foreground))'}>
                       <JianpuLabel note={n} x={x} y={cy - 1} active={active} />
                     </g>
-                    {/* 指法标注：内弦在左、外弦在右，避免中间重叠 */}
+                    {/* 指法标注：内弦在左、外弦在右；高低把位音距小，相邻标注左右错开 */}
                     <text
-                      x={x + (s === 'inner' ? -34 : 34)}
-                      y={cy + 5}
+                      x={x + (s === 'inner' ? (i % 2 === 0 ? -34 : -62) : i % 2 === 0 ? 34 : 62)}
+                      y={cy + 4}
                       textAnchor={s === 'inner' ? 'end' : 'start'}
-                      fontSize="13"
+                      fontSize="12"
                       fill="hsl(var(--muted-foreground))"
                       className="pointer-events-none"
                     >
@@ -238,13 +236,12 @@ export default function Fingering() {
           </div>
 
           <button
-            onClick={playScale}
-            disabled={playingScale}
+            onClick={playingScale ? stopScale : playScale}
             className="pill-btn text-white w-full sm:w-auto"
-            style={{ background: 'linear-gradient(135deg, hsl(var(--tool-finger)), hsl(var(--tool-finger-deep)))' }}
+            style={{ background: playingScale ? 'hsl(var(--destructive))' : 'linear-gradient(135deg, hsl(var(--tool-finger)), hsl(var(--tool-finger-deep)))' }}
           >
             <Music2 className="w-5 h-5" aria-hidden />
-            {playingScale ? '正在演奏音阶…' : `播放 ${key.name}音阶（跨把位，从低到高）`}
+            {playingScale ? '停止演奏' : `播放 ${key.name}音阶（跨把位，从低到高）`}
           </button>
 
           <div className="rounded-3xl border-2 border-dashed border-foreground/40 p-5 text-sm text-muted-foreground space-y-1.5">
