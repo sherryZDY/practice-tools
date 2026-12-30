@@ -26,9 +26,22 @@ export const KEYS: KeyDef[] = [
 const SCALE_SEMIS = [0, 2, 4, 5, 7, 9, 11] // do re mi fa sol la si
 const FINGER_NAMES = ['空弦', '一指', '二指', '三指', '四指']
 
+// 把位定义：上把（一指在二度位）、中把（一指在五度位）、下把（一指在八度位）
+export type PositionId = 1 | 2 | 3
+export interface PositionDef {
+  id: PositionId
+  name: string   // 第一把位
+  alias: string  // 上把
+}
+export const POSITIONS: PositionDef[] = [
+  { id: 1, name: '第一把位', alias: '上把' },
+  { id: 2, name: '第二把位', alias: '中把' },
+  { id: 3, name: '第三把位', alias: '下把' },
+]
+
 export interface FingerNote {
   degree: number   // 1-7
-  octave: number   // 0 = 中音, 1 = 高音(上面一点)
+  octave: number   // 0 = 中音, 1 = 高音(上面一点), 2 = 倍高音
   semisFromOpen: number
   finger: number   // 0 空弦, 1-4 手指
   fingerName: string
@@ -43,36 +56,76 @@ function scaleIndexToSemis(idx: number): number {
   return oct * 12 + SCALE_SEMIS[deg]
 }
 
-// 计算某调第一把位两条弦上的音与指法
-export function firstPosition(key: KeyDef): { inner: FingerNote[]; outer: FingerNote[] } {
-  const build = (openDegree: number, openFreq: number): FingerNote[] => {
-    const startIdx = openDegree - 1 // scale index（第 0 组八度）
-    const startSemis = scaleIndexToSemis(startIdx)
+// 计算某调某把位一条弦上的音与指法
+export function positionNotes(key: KeyDef, string: 'inner' | 'outer', pos: PositionId): FingerNote[] {
+  const openDegree = string === 'inner' ? key.innerDegree : key.outerDegree
+  const openFreq = string === 'inner' ? INNER_OPEN_FREQ : OUTER_OPEN_FREQ
+  const openIdx = openDegree - 1
+  const openSemis = scaleIndexToSemis(openIdx)
+
+  const make = (idx: number, finger: number, prevSemis: number | null): FingerNote => {
+    const semis = scaleIndexToSemis(idx) - openSemis
+    return {
+      degree: (idx % 7) + 1,
+      octave: Math.floor(idx / 7),
+      semisFromOpen: semis,
+      finger,
+      fingerName: FINGER_NAMES[finger],
+      freq: openFreq * Math.pow(2, semis / 12),
+      ratio: 1 - Math.pow(2, -semis / 12),
+      halfStepAbove: prevSemis !== null && semis - prevSemis === 1,
+    }
+  }
+
+  if (pos === 1) {
+    // 上把：空弦 + 最多四指（到纯五度）
     const notes: FingerNote[] = []
-    let idx = startIdx
+    let idx = openIdx
     let finger = 0
-    while (true) {
-      const semis = scaleIndexToSemis(idx) - startSemis
-      if (semis > 7) break // 第一把位最多到纯五度
-      const deg = (idx % 7) + 1
-      const oct = Math.floor(idx / 7)
-      notes.push({
-        degree: deg,
-        octave: oct,
-        semisFromOpen: semis,
-        finger,
-        fingerName: FINGER_NAMES[finger],
-        freq: openFreq * Math.pow(2, semis / 12),
-        ratio: 1 - Math.pow(2, -semis / 12),
-        halfStepAbove: notes.length > 0 && semis - notes[notes.length - 1].semisFromOpen === 1,
-      })
+    while (finger <= 4) {
+      const semis = scaleIndexToSemis(idx) - openSemis
+      if (semis > 7) break
+      notes.push(make(idx, finger, notes.length ? notes[notes.length - 1].semisFromOpen : null))
       idx++
       finger++
-      if (finger > 4) break
     }
     return notes
   }
-  return { inner: build(key.innerDegree, INNER_OPEN_FREQ), outer: build(key.outerDegree, OUTER_OPEN_FREQ) }
+
+  // 中把：一指在空弦上方五度（音阶往上数 4 级）；下把：一指在八度（往上数 7 级）
+  const startIdx = openIdx + (pos === 2 ? 4 : 7)
+  const notes: FingerNote[] = []
+  for (let f = 1; f <= 4; f++) {
+    const idx = startIdx + (f - 1)
+    notes.push(make(idx, f, notes.length ? notes[notes.length - 1].semisFromOpen : null))
+  }
+  return notes
+}
+
+// 整条音阶（跨三个把位，从低到高去重），用于音阶演奏
+export interface ScaleStep {
+  pos: PositionId
+  string: 'inner' | 'outer'
+  idx: number
+  note: FingerNote
+}
+export function fullScale(key: KeyDef): ScaleStep[] {
+  const steps: ScaleStep[] = []
+  for (const pos of [1, 2, 3] as PositionId[]) {
+    for (const string of ['inner', 'outer'] as const) {
+      positionNotes(key, string, pos).forEach((note, idx) => {
+        steps.push({ pos, string, idx, note })
+      })
+    }
+  }
+  steps.sort((a, b) => a.note.freq - b.note.freq)
+  // 去掉换把/换弦处的重复音（频率差小于 1 Hz 视为同音）
+  return steps.filter((s, i) => i === 0 || s.note.freq - steps[i - 1].note.freq > 1)
+}
+
+// 兼容旧调用：第一把位
+export function firstPosition(key: KeyDef): { inner: FingerNote[]; outer: FingerNote[] } {
+  return { inner: positionNotes(key, 'inner', 1), outer: positionNotes(key, 'outer', 1) }
 }
 
 // ---------- 音色合成（模拟二胡的柔和参考音） ----------
